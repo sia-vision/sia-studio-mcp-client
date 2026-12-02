@@ -56,13 +56,17 @@ Creating or changing saved work needs the relevant write permission. Requested
 image, voice or video generation uses Studio credits. Previewing saved media
 does not launch a replacement generation or approve an output.
 
-## Other supported client setup
+## Client availability and setup
 
+- **Claude.** For the ten-tool read-and-edit connector, use `https://mcp.sia.vision/studio/claude`. It works with saved Storyworlds, Artifact drafts, Scenes and Productions. The directory submission is in review. Generation is outside this connector’s permissions.
+- **Gemini.** Google Connected Apps preview access was requested. Consumer publication remains unverified. Gemini CLI is a separate custom MCP client.
+- **Muse.** Meta is reviewing the submission. Access is limited to designated reviewers.
+- **Grok web.** Use the general endpoint as a custom connector. Saved-work reads have been demonstrated. Direct web editing and generation remain unverified.
 - **Cursor.** In **Customize → Plugins → Add → From GitHub Repository**, import this repository and add `sia-studio` from the **Sia Studio** marketplace. Authenticate the MCP server with Sia Studio. For local testing, copy the package, including `.cursor-plugin`, into `~/.cursor/plugins/local/sia-studio` and reload Cursor. See [Cursor’s plugin guide](https://cursor.com/docs/plugins).
 - **Grok Bot.** Open the [Sia community app](https://grok-bot.directory/apps/sia) or use **Connect apps → Add a custom connector → Remote HTTPS**. For manual setup, use `Sia Studio` and the hosted MCP URL above. Complete sign-in and try an existing saved image preview.
 - **ChatGPT and Codex plugin directory.** Open the [public Sia Studio listing](https://chatgpt.com/plugins/plugin_asdk_app_6af647022d048191a3904b03d45bb0b3). The directory package and this repository have their own versions and use the same hosted endpoint.
 
-Each client connects with its own OAuth grant. Review the requested permissions in Sia Studio. Edits require the applicable write permission and Storyworld access. Generation requires its own permission and uses available Studio credits. Manage grants in [Studio Connect](https://studio.sia.vision/dashboard/?tab=connect).
+Each client connects with its own OAuth grant. When offered, select **Stay connected for up to 30 days** to enable background refresh. Approving additional permissions for the same renewable connection preserves its original expiry. [Client guides](https://docs.sia.vision/clients) · [Authentication](https://docs.sia.vision/authentication). Review the requested permissions in Sia Studio. Edits require the applicable write permission and Storyworld access. Generation requires its own permission and uses available Studio credits. Manage grants in [Studio Connect](https://studio.sia.vision/dashboard/?tab=connect).
 
 To verify a connection without changing Studio data, use `workflow_guide_get` with `{"workflow":"image"}`. Saved images can appear as interactive cards or image attachments depending on the host.
 
